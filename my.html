@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Running Pro | Premium Sound</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #000;
+    color: #fff;
+    font-family: 'Noto Sans KR', sans-serif;
+    overflow-x: hidden;
+}
+
+/* HEADER */
+
+header {
+    width: 100%;
+    height: 65px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 6.5%;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 400;
+    transition: transform .3s ease,
+                color .3s ease,
+                letter-spacing .3s ease;
+    display: inline-block;
+}
+
+nav a:hover {
+    transform: scale(1.25);
+    color: #c9a0ff;
+    letter-spacing: 1px;
+}
+
+.cart {
+    position: absolute;
+    right: 6.5%;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    cursor: pointer;
+    transition: transform .3s ease;
+}
+
+.cart:hover {
+    transform: scale(1.12);
+}
+
+.bag {
+    width: 29px;
+    height: 32px;
+    background: white;
+    position: relative;
+    clip-path: polygon(15% 15%,85% 15%,100% 100%,0 100%);
+}
+
+.bag::before {
+    content: "";
+    position: absolute;
+    width: 13px;
+    height: 15px;
+    border: 2px solid white;
+    border-bottom: 0;
+    border-radius: 12px 12px 0 0;
+    top: -7px;
+    left: 8px;
+}
+
+/* HERO */
+
+.hero {
+    width: 100%;
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 100px 6.5% 60px;
+    overflow: hidden;
+}
+
+.content {
+    width: 48%;
+    z-index: 2;
+    position: relative;
+}
+
+/* LEFT ANIMATION */
+
+.intro {
+    opacity: 0;
+    transform: translateX(-100px);
+    animation: slideLeft 1s cubic-bezier(.16,1,.3,1) forwards;
+}
+
+.intro:nth-child(1) { animation-delay: .15s; }
+.intro:nth-child(2) { animation-delay: .35s; }
+.intro:nth-child(3) { animation-delay: .55s; }
+.intro:nth-child(4) { animation-delay: .75s; }
+
+@keyframes slideLeft {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.heading {
+    font-size: clamp(48px, 7vw, 72px);
+    font-weight: 300;
+    line-height: 1.2;
+    letter-spacing: -2px;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    font-size: 18px;
+    line-height: 1.4;
+    font-weight: 400;
+    margin-left: 22px;
+}
+
+/* FEATURES */
+
+.features {
+    display: flex;
+    align-items: center;
+    margin-top: 38px;
+    margin-bottom: 45px;
+    width: 100%;
+    max-width: 440px;
+}
+
+.feature {
+    flex: 1;
+    text-align: center;
+    min-width: 0;
+    padding: 0 8px;
+    position: relative;
+}
+
+.feature + .feature {
+    border-left: 1px solid #347b91;
+}
+
+/* FEATURE ICONS */
+
+.feature-icon {
+    width: 100%;
+    height: 48px;
+    object-fit: contain;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.anc-icon,
+.sound-icon {
+    filter: invert(64%) sepia(95%) saturate(1800%)
+            hue-rotate(150deg);
+}
+
+.battery {
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
+}
+
+.battery-icon {
+    width: 46px;
+    height: 48px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+}
+
+.feature-title {
+    font-size: 15px;
+    font-weight: 400;
+    white-space: nowrap;
+}
+
+.feature-desc {
+    font-size: 12px;
+    color: #ccc;
+    white-space: nowrap;
+}
+
+/* PURCHASE BUTTON */
+
+.purchase-wrap {
+    display: inline-block;
+    position: relative;
+    margin-left: 33px;
+    margin-top: 1px;
+}
+
+.purchase {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 12px 26px;
+    min-width: 208px;
+    border-radius: 11px;
+    border: 1px solid #8b45e5;
+    background: linear-gradient(
+        110deg,
+        #48116e,
+        #9635d4,
+        #5c1c98,
+        #a343e8
+    );
+    background-size: 300% 300%;
+    color: #fff;
+    font-family: inherit;
+    font-size: 19px;
+    text-decoration: none;
+    cursor: pointer;
+    animation: gradientMove 4s ease infinite;
+    z-index: 1;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.purchase::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border: 1px solid rgba(173, 85, 255, .8);
+    border-radius: 13px;
+    animation: speakerPulse 1.8s ease-out infinite;
+    pointer-events: none;
+}
+
+.purchase::after {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border: 1px solid rgba(130, 54, 230, .6);
+    border-radius: 15px;
+    animation: speakerPulse 1.8s ease-out infinite .6s;
+    pointer-events: none;
+}
+
+@keyframes speakerPulse {
+    0% {
+        transform: scale(1);
+        opacity: .9;
+    }
+    100% {
+        transform: scale(1.12, 1.35);
+        opacity: 0;
+    }
+}
+
+.purchase:hover {
+    filter: brightness(1.25);
+}
+
+.arrow {
+    transition: transform .3s ease;
+}
+
+.purchase:hover .arrow {
+    transform: translateX(6px);
+}
+
+/* RIGHT PRODUCT IMAGE */
+
+.product {
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    width: 49%;
+    max-width: 580px;
+    transform: translate(120px, -45%);
+    opacity: 0;
+    animation: slideRight 1.3s cubic-bezier(.16,1,.3,1) .3s forwards;
+}
+
+.product img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    background: transparent;
+    filter: drop-shadow(0 20px 35px rgba(255,255,255,.08));
+}
+
+@keyframes slideRight {
+    to {
+        transform: translate(0, -45%);
+        opacity: 1;
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    header {
+        height: 65px;
+        padding: 0 5%;
+        justify-content: flex-start;
+    }
+
+    nav {
+        gap: 17px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    .cart {
+        right: 5%;
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 100vh;
+        padding: 105px 7% 45px;
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .content {
+        width: 100%;
+    }
+
+    .heading {
+        font-size: 48px;
+    }
+
+    .subtitle {
+        font-size: 15px;
+        margin-left: 5px;
+    }
+
+    .features {
+        margin-top: 25px;
+        margin-bottom: 25px;
+    }
+
+    .feature-title {
+        font-size: 12px;
+    }
+
+    .feature-desc {
+        font-size: 10px;
+    }
+
+    .purchase-wrap {
+        margin-left: 5px;
+    }
+
+    .product {
+        position: relative;
+        width: 100%;
+        max-width: 400px;
+        right: auto;
+        top: auto;
+        margin: 30px auto 0;
+        transform: translateX(100px);
+        animation: mobileProduct 1.2s cubic-bezier(.16,1,.3,1) .6s forwards;
+    }
+
+    @keyframes mobileProduct {
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+
+    .intro, .product {
+        opacity: 1;
+        transform: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <nav>
+        <a href="#product">제품</a>
+        <a href="#technology">기술</a>
+        <a href="#sound">사운드</a>
+        <a href="#support">지원</a>
+    </nav>
+
+    <div class="cart" onclick="alert('장바구니 페이지를 연결해 주세요.')">
+        <div class="bag"></div>
+        <span>장바구니</span>
+    </div>
+
+</header>
+
+<main class="hero" id="product">
+
+    <!-- LEFT CONTENT -->
+
+    <section class="content">
+
+        <div class="intro">
+
+            <h1 class="heading">Running Pro</h1>
+
+            <p class="subtitle">
+                초월적 몰입, 완벽한<br>
+                소음차단
+            </p>
+
+        </div>
+
+        <!-- FEATURES -->
+
+        <div class="features intro" id="technology">
+
+            <!-- ANC -->
+
+            <div class="feature">
+
+                <img
+                    class="feature-icon anc-icon"
+                    src="https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/shield-check.svg"
+                    alt="ANC 소음 차단"
+                    loading="eager"
+                    onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/shield.svg';"
+                >
+
+                <p class="feature-title">하이브리드 ANC</p>
+                <p class="feature-desc">최대 46dB 차단</p>
+
+            </div>
+
+            <!-- SOUND -->
+
+            <div class="feature" id="sound">
+
+                <img
+                    class="feature-icon sound-icon"
+                    src="https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/audio-waveform.svg"
+                    alt="프리미엄 사운드"
+                    loading="eager"
+                    onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/waves.svg';"
+                >
+
+                <p class="feature-title">프리미엄 사운드</p>
+                <p class="feature-desc">10mm 다이나믹 드라이버</p>
+
+            </div>
+
+            <!-- BATTERY -->
+
+            <div class="feature">
+
+                <div class="battery">
+
+                    <img
+                        class="battery-icon"
+                        src="https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/battery-charging.svg"
+                        alt="배터리 충전"
+                        loading="eager"
+                        onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/battery-full.svg';"
+                    >
+
+                </div>
+
+                <p class="feature-title">최대 32시간</p>
+                <p class="feature-desc">배터리 지속 시간</p>
+
+            </div>
+
+        </div>
+
+        <!-- PURCHASE BUTTON -->
+
+        <div class="purchase-wrap intro">
+
+            <a href="#purchase" class="purchase">
+                지금 구매하기
+                <span class="arrow">→</span>
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- TRANSPARENT PRODUCT IMAGE -->
+
+    <div class="product">
+
+        <img
+            src="aether_pro_earbuds_transparent.png"
+            alt="Aether Pro 블랙 무선 이어폰과 충전 케이스"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+        >
+
+    </div>
+
+</main>
+
+</body>
+</html>
